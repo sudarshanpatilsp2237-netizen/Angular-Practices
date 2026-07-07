@@ -1,0 +1,116 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">MyShop</a>
+
+    <div class="ms-auto">
+      <button class="btn btn-warning fw-semibold"
+              data-bs-toggle="modal"
+              data-bs-target="#productModal">
+        Buy Now
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Modal -->
+<div class="modal fade" id="productModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Add Product</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form (submit)="onReactiveSubmit()" [formGroup]="myReactiveForm">
+
+          <div class="mb-3">
+            <label class="form-label">Product Name</label>
+            <input type="text" class="form-control" formControlName="productName">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Price</label>
+            <input type="number" class="form-control" formControlName="price">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Upload Image</label>
+            <input type="file" class="form-control" (change)="onChangeFile($event)">
+            <small class="text-danger">{{imageError}}</small>
+          </div>
+
+          <button class="btn btn-primary w-100" data-bs-dismiss="modal">
+            Add Product
+          </button>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS GRID -->
+<div class="container my-4">
+
+  <div class="row g-4">
+
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3"
+         *ngFor="let prod of products">
+
+      <div class="product-card text-center">
+
+        <img [src]="prod.image" class="product-img" />
+
+        <h5 class="product-title">{{prod.name}}</h5>
+
+        <p class="price">₹ {{prod.total}}</p>
+
+        <div class="quantity-box">
+          <button class="qty-btn" (click)="decreaseCount(prod)">-</button>
+          <input class="qty-input" [value]="prod.quantity" readonly />
+          <button class="qty-btn" (click)="increaseCount(prod)">+</button>
+        </div>
+
+        <button class="bag-btn" (click)="fillBag(prod)">
+          Add to Bag
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- BAG TABLE -->
+<div class="container my-4">
+
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle text-center">
+
+      <thead class="table-dark">
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Total</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let prod of bagProducts;let i = index">
+          <td>{{prod.name}}</td>
+          <td>{{prod.price}}</td>
+          <td>{{prod.total}}</td>
+          <td><button class="btn btn-danger btn-sm" (click)="EraseData(i)">X</button></td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
+</div>

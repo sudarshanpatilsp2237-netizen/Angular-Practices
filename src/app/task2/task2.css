@@ -1,0 +1,31 @@
+ .form-box{
+      max-width: 700px;
+      margin: 60px auto;
+      background: #fff;
+      border: 2px solid #000;
+      padding: 30px;
+    }
+
+    .form-label{
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-control,
+    .form-select{
+      border: 2px solid #000;
+      border-radius: 0;
+      height: 45px;
+    }
+
+    .form-control:focus,
+    .form-select:focus{
+      box-shadow: none;
+      border-color: #000;
+    }
+
+    .section-title{
+      margin-top: 25px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }

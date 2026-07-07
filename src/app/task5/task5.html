@@ -1,0 +1,70 @@
+<div class="container py-5">
+
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-primary">Pie Chart Generator</h2>
+            <p class="text-muted mb-0">
+                Enter values and generate your chart
+            </p>
+        </div>
+
+        <div class="row g-4 align-items-end">
+
+            <!-- Box 1 -->
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">
+                    Box 1
+                </label>
+
+                <div class="input-group">
+                    <span class="input-group-text bg-primary text-white">
+                        %
+                    </span>
+
+                    <input type="number" class="form-control form-control-lg" placeholder="Enter value"
+                        [(ngModel)]="box1" (blur)="updateFromBox1()" (input)="clearError()">
+                </div>
+
+                <div class="text-danger small mt-2" *ngIf="error1">
+                    Value should not be greater than 100
+                </div>
+            </div>
+
+            <!-- Box 2 -->
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">
+                    Box 2
+                </label>
+
+                <div class="input-group">
+                    <span class="input-group-text bg-success text-white">
+                        %
+                    </span>
+
+                    <input type="number" class="form-control form-control-lg" placeholder="Enter value"
+                        [(ngModel)]="box2" (blur)="updateFromBox2()" (input)="clearError()">
+                </div>
+
+                <div class="text-danger small mt-2" *ngIf="error2">
+                    Value should not be greater than 100
+                </div>
+            </div>
+
+            <!-- Button -->
+            <div class="col-md-2 d-grid">
+                <button class="btn btn-primary btn-lg rounded-3 shadow-sm" (click)="createChart()">
+                    Create
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Chart Section -->
+        <div class="chart-container mt-5 p-4 bg-light rounded-4 shadow-sm">
+            <canvas id="pieChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
